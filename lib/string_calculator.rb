@@ -1,8 +1,11 @@
 class StringCalculator
   def add(numbers)
     return 0 if numbers.nil? || numbers == ""
-    Integer(numbers)
-  rescue ArgumentError
+
+    if numbers.strip =~ /\A-?\d+\z/
+      return Integer(numbers.strip)
+    end
+
     0
   end
 end
